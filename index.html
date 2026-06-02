@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prime Zone Fitness — Madhapur's Premium Unisex Gym</title>
+<meta name="description" content="Prime Zone Fitness — Madhapur's premium unisex gym. Advanced equipment, expert trainers, and a community built for results. Train hard. Train clean. Train at Prime Zone." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    /* Color theme (HSL components) */
+    --background: 201 100% 8%;
+    --foreground: 0 0% 100%;
+    --muted-foreground: 240 4% 66%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --muted: 0 0% 10%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 4%;
+    --border: 0 0% 18%;
+
+    --font-display: 'Instrument Serif', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- Liquid Glass ---------- */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes fade-rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-rise         { animation: fade-rise 0.8s ease-out both; }
+  .animate-fade-rise-delay   { animation: fade-rise 0.8s ease-out 0.2s both; }
+  .animate-fade-rise-delay-2 { animation: fade-rise 0.8s ease-out 0.4s both; }
+
+  @keyframes ken-burns { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .animate-ken-burns { animation: ken-burns 20s ease-in-out infinite alternate; }
+
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+    100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========================================================= */
+  /* NAVIGATION                                                */
+  /* ========================================================= */
+  .nav-wrap {
+    position: relative;
+    z-index: 10;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    letter-spacing: -1px;
+    color: hsl(var(--foreground));
+    line-height: 1;
+  }
+  .logo sup { font-size: 0.55rem; top: -1.1em; }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+    transition: color 0.25s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: hsl(var(--foreground)); }
+
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+  .btn-pill {
+    display: inline-block;
+    border-radius: 999px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    font-family: var(--font-body);
+    text-align: center;
+  }
+  .btn-pill:hover { transform: scale(1.03); }
+
+  .nav-cta {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+  }
+  .hamburger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: hsl(var(--foreground));
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile dropdown */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 2rem 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    padding: 0.85rem 0.5rem;
+    font-size: 1rem;
+    color: hsl(var(--muted-foreground));
+    border-bottom: 1px solid hsl(var(--border) / 0.4);
+    transition: color 0.25s ease;
+  }
+  .mobile-menu a:hover { color: hsl(var(--foreground)); }
+
+  /* ========================================================= */
+  /* HERO                                                      */
+  /* ========================================================= */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transform-origin: center;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: hsl(201 100% 8% / 0.65);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 1.5rem 10rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 8vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -2.46px;
+    max-width: 80rem;
+    color: hsl(var(--foreground));
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: hsl(var(--muted-foreground));
+  }
+  .hero-sub {
+    color: hsl(var(--muted-foreground));
+    max-width: 42rem;
+    margin-top: 2rem;
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+  .hero-cta {
+    padding: 1.25rem 3.5rem;
+    margin-top: 3rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .hero-rating {
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground));
+    margin-top: 1.5rem;
+  }
+
+  /* ========================================================= */
+  /* SECTIONS — generic                                        */
+  /* ========================================================= */
+  section { background: hsl(var(--background)); }
+
+  .section-pad {
+    padding: 7rem 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: hsl(var(--foreground));
+    max-width: 36rem;
+  }
+  .section-title.center { margin: 0 auto; text-align: center; }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.72rem;
+    color: hsl(var(--accent));
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+  .card {
+    border-radius: 1rem;
+    padding: 2rem;
+  }
+  .card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+    color: hsl(var(--foreground));
+  }
+  .card p {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .card h3.accent { color: hsl(var(--accent)); }
+
+  .card-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ---------- Pricing ---------- */
+  .price-card {
+    border-radius: 1rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .price-card.popular {
+    border: 1.5px solid hsl(var(--accent));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 0 40px hsl(var(--accent) / 0.12);
+  }
+  .price-card.popular::before { display: none; } /* let amber border show */
+  .tag {
+    align-self: flex-start;
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .price-card h3 {
+    font-size: 1.4rem;
+    color: hsl(var(--foreground));
+    margin-bottom: 0.75rem;
+  }
+  .price-amount {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: hsl(var(--foreground));
+  }
+  .price-period {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    font-family: var(--font-body);
+  }
+  .price-card .btn-pill {
+    margin-top: auto;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 2rem;
+  }
+  .pricing-note {
+    text-align: center;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.9rem;
+    margin-top: 2.5rem;
+  }
+
+  /* ---------- Trainers ---------- */
+  .trainer-card {
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  .avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    color: hsl(var(--foreground));
+    background: linear-gradient(145deg, hsl(var(--accent)) 0%, hsl(var(--background)) 100%);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.25);
+  }
+  .trainer-card h3 { font-size: 1.35rem; color: hsl(var(--foreground)); margin-bottom: 0.2rem; }
+  .trainer-card p { color: hsl(var(--muted-foreground)); font-size: 0.85rem; }
+
+  /* ---------- Reviews ---------- */
+  .reviews { text-align: center; }
+  .big-stat {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 14vw, 7rem);
+    line-height: 1;
+    color: hsl(var(--foreground));
+  }
+  .big-stat .star { color: hsl(var(--accent)); }
+  .big-stat-sub {
+    color: hsl(var(--muted-foreground));
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+  .review-card { border-radius: 1rem; padding: 2rem; text-align: left; }
+  .review-card .stars { color: hsl(var(--accent)); font-size: 0.95rem; margin-bottom: 0.85rem; }
+  .review-card p { color: hsl(var(--foreground)); font-size: 0.98rem; line-height: 1.6; }
+  .review-card .who {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8rem;
+    margin-top: 1.25rem;
+  }
+  .review-card .who strong { color: hsl(var(--foreground)); font-weight: 500; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-info p { color: hsl(var(--muted-foreground)); line-height: 1.7; margin-bottom: 1.25rem; }
+  .contact-info .label {
+    color: hsl(var(--accent));
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .contact-info strong { color: hsl(var(--foreground)); font-weight: 500; }
+  .contact-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .btn-outline {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: hsl(var(--foreground));
+  }
+  .btn-outline:hover { transform: scale(1.03); }
+  .btn-amber {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    padding: 0.85rem 1.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .btn-amber:hover { transform: scale(1.03); }
+  .map-frame iframe {
+    width: 100%;
+    height: 20rem;
+    border: 0;
+    border-radius: 1rem;
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .whatsapp-float {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 50;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse-ring 2s ease-out infinite;
+    transition: transform 0.2s ease;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: hsl(0 0% 4%);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid hsl(var(--border) / 0.5);
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    color: hsl(var(--foreground));
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+  footer p { color: hsl(var(--muted-foreground)); font-size: 0.85rem; line-height: 1.7; margin-bottom: 0.4rem; }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.75rem 0;
+  }
+  .footer-links a {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+    transition: color 0.25s ease;
+  }
+  .footer-links a:hover { color: hsl(var(--foreground)); }
+  .footer-copy { font-size: 0.78rem; color: hsl(var(--muted-foreground)); margin-top: 1rem; }
+
+  /* ========================================================= */
+  /* RESPONSIVE                                                */
+  /* ========================================================= */
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+    .hamburger { display: none; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================= HERO + NAV ========================= -->
+<header class="hero" id="home">
+  <img class="hero-bg animate-ken-burns"
+       src="https://images.unsplash.com/photo-1517837414457-37b44cea4818?w=1920&q=80&auto=format&fit=crop"
+       alt="Athlete lifting barbell with motion blur" />
+  <div class="hero-overlay"></div>
+
+  <!-- Navigation -->
+  <div class="nav-wrap">
+    <nav>
+      <a href="#home" class="logo">Prime Zone<sup>®</sup></a>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#classes">Classes</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#membership">Membership</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+           target="_blank" rel="noopener" class="btn-pill liquid-glass nav-cta">Join Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#classes">Classes</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#membership">Membership</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <h1 class="animate-fade-rise">Where <em>strength</em> rises <em>through the silence.</em></h1>
+    <p class="hero-sub animate-fade-rise-delay">
+      Madhapur's premium unisex gym. Advanced equipment, expert trainers, and a community built for
+      people serious about results. Train hard. Train clean. Train at Prime Zone.
+    </p>
+    <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+       target="_blank" rel="noopener"
+       class="btn-pill liquid-glass hero-cta animate-fade-rise-delay-2">Join on WhatsApp</a>
+    <p class="hero-rating animate-fade-rise-delay-2">★ 4.8 rating · 125+ Google reviews</p>
+  </div>
+</header>
+
+<!-- ========================= ABOUT ========================= -->
+<section id="about">
+  <div class="section-pad">
+    <div class="reveal">
+      <p class="eyebrow">Why Prime Zone</p>
+      <h2 class="section-title">Built for those who show up.</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card liquid-glass reveal">
+        <h3>Advanced Equipment</h3>
+        <p>New, well-maintained machines for strength, cardio, and functional training.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <h3>Expert Trainers</h3>
+        <p>Friendly, knowledgeable coaches who structure every session around your goals.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <h3>Spotless &amp; Hygienic</h3>
+        <p>A clean, well-kept space members consistently praise.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <h3>Open Early, Open Late</h3>
+        <p>Mon–Sat 6 AM–11:30 PM, Sun 7 AM–9 PM. Train on your schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CLASSES ========================= -->
+<section id="classes">
+  <div class="section-pad">
+    <div class="reveal">
+      <p class="eyebrow">Services</p>
+      <h2 class="section-title">What we offer.</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card liquid-glass reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1549481446-baf395392d13?w=1200&q=80&auto=format&fit=crop" alt="Man training with dumbbell" />
+        <h3 class="accent">Strength Training</h3>
+        <p>Free weights, racks, and machines to build raw, functional power.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <img class="card-img" src="https://images.unsplash.com/photo-1520948013839-62020f374478?w=1200&q=80&auto=format&fit=crop" alt="Athlete carrying barbell" />
+        <h3 class="accent">Cardio</h3>
+        <p>Treadmills, bikes, and conditioning gear to drive endurance and burn.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <h3 class="accent">Functional Training</h3>
+        <p>Mobility, core, and athletic movement to train your body as one unit.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <h3 class="accent">Personal Training</h3>
+        <p>1-on-1 coaching tailored to your goals, pace, and experience level.</p>
+      </div>
+      <div class="card liquid-glass reveal">
+        <h3 class="accent">FITPASS Access</h3>
+        <p>Flexible drop-in access, no long-term commitment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= MEMBERSHIP ========================= -->
+<section id="membership">
+  <div class="section-pad">
+    <div class="reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="section-title">Membership plans.</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="price-card liquid-glass reveal">
+        <h3>Monthly</h3>
+        <div class="price-amount">₹2,500</div>
+        <div class="price-period">per month</div>
+        <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+           target="_blank" rel="noopener" class="btn-pill liquid-glass">Join on WhatsApp</a>
+      </div>
+      <div class="price-card liquid-glass popular reveal">
+        <span class="tag">Most Popular</span>
+        <h3>Quarterly</h3>
+        <div class="price-amount">₹6,000</div>
+        <div class="price-period">per 3 months</div>
+        <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+           target="_blank" rel="noopener" class="btn-pill liquid-glass">Join on WhatsApp</a>
+      </div>
+      <div class="price-card liquid-glass reveal">
+        <h3>Half-Yearly</h3>
+        <div class="price-amount">₹10,000</div>
+        <div class="price-period">per 6 months</div>
+        <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+           target="_blank" rel="noopener" class="btn-pill liquid-glass">Join on WhatsApp</a>
+      </div>
+      <div class="price-card liquid-glass reveal">
+        <h3>Annual</h3>
+        <div class="price-amount">₹16,000</div>
+        <div class="price-period">per year</div>
+        <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+           target="_blank" rel="noopener" class="btn-pill liquid-glass">Join on WhatsApp</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">Personal training available on request. Message us for current offers.</p>
+  </div>
+</section>
+
+<!-- ========================= TRAINERS ========================= -->
+<section id="trainers">
+  <div class="section-pad">
+    <div class="reveal">
+      <p class="eyebrow">The Team</p>
+      <h2 class="section-title">Coaches who get you results.</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="trainer-card liquid-glass reveal">
+        <div class="avatar">AF</div>
+        <h3>Aftab</h3>
+        <p>Founder &amp; Head Coach</p>
+      </div>
+      <div class="trainer-card liquid-glass reveal">
+        <div class="avatar">US</div>
+        <h3>Usman</h3>
+        <p>Personal Trainer</p>
+      </div>
+      <div class="trainer-card liquid-glass reveal">
+        <div class="avatar">BN</div>
+        <h3>Bunny</h3>
+        <p>Strength Coach</p>
+      </div>
+      <div class="trainer-card liquid-glass reveal">
+        <div class="avatar">AK</div>
+        <h3>Akaash</h3>
+        <p>Fitness Trainer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= REVIEWS ========================= -->
+<section id="reviews">
+  <div class="section-pad reviews" style="max-width:64rem;">
+    <div class="reveal">
+      <div class="big-stat">4.8 <span class="star">★</span></div>
+      <p class="big-stat-sub">from 125+ Google reviews</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="review-card liquid-glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Top-class equipment and everything is brand new. The machines are well-maintained and there's never a long wait. Easily the best gym in Madhapur."</p>
+        <p class="who"><strong>Rahul</strong> · Verified Google review</p>
+      </div>
+      <div class="review-card liquid-glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The trainers genuinely care. They corrected my form, built me a plan, and kept me motivated. Supportive atmosphere from day one."</p>
+        <p class="who"><strong>Sneha</strong> · Verified Google review</p>
+      </div>
+      <div class="review-card liquid-glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Spotlessly clean and the energy is unreal. The amber-lit space makes you want to push harder. Highly recommend Prime Zone."</p>
+        <p class="who"><strong>Arjun</strong> · Verified Google review</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CONTACT ========================= -->
+<section id="contact">
+  <div class="section-pad">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2 class="section-title">Visit us in Madhapur.</h2>
+        <div style="margin-top:2.5rem;">
+          <p><span class="label">Address</span><strong>304, Ayyappa Society Main Rd, Megha Hills, Chanda Naik Nagar, Madhapur, Hyderabad, Telangana 500081</strong></p>
+          <p><span class="label">Phone</span><strong>+91 73865 62313</strong></p>
+          <p><span class="label">Hours</span><strong>Mon–Sat 6:00 AM – 11:30 PM · Sun 7:00 AM – 9:00 PM</strong></p>
+        </div>
+        <div class="contact-buttons">
+          <a href="https://www.google.com/maps?q=Prime+Zone+Fitness+Madhapur+Hyderabad"
+             target="_blank" rel="noopener" class="btn-amber">Get Directions</a>
+          <a href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+             target="_blank" rel="noopener" class="btn-outline liquid-glass">Join on WhatsApp</a>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=Prime+Zone+Fitness+Madhapur+Hyderabad&output=embed"
+                loading="lazy" title="Prime Zone Fitness location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer>
+  <div class="footer-logo">Prime Zone<sup style="font-size:0.5rem;">®</sup></div>
+  <p>304, Ayyappa Society Main Rd, Megha Hills, Chanda Naik Nagar, Madhapur, Hyderabad, Telangana 500081</p>
+  <p>+91 73865 62313</p>
+  <p>Mon–Sat 6:00 AM – 11:30 PM · Sun 7:00 AM – 9:00 PM</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#classes">Classes</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#membership">Membership</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Prime Zone Fitness. All rights reserved.</p>
+</footer>
+
+<!-- ========================= FLOATING WHATSAPP ========================= -->
+<a class="whatsapp-float"
+   href="https://wa.me/917386562313?text=Hi%20Prime%20Zone%2C%20I%27d%20like%20to%20know%20about%20membership"
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  </svg>
+</a>
+
+<script>
+  // 1. Mobile menu toggle
+  (function () {
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function () {
+      var open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Close menu when a link is tapped
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+
+  // 2. Scroll-reveal via IntersectionObserver
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    els.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // 3. Active nav link on scroll
+  (function () {
+    var sections = document.querySelectorAll('section[id], header[id]');
+    var navLinks = document.querySelectorAll('.nav-links a');
+    if (!('IntersectionObserver' in window)) return;
+
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(function (s) { spy.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
